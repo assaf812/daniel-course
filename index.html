@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הקורס של דניאל</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a0f1f;--panel:#241629;--line:#3a2742;--ink:#f6eef8;--mute:#b9a7c4;--rose:#ff8fa3;--dusk:#8f7aa8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
+a{color:var(--rose)}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 24px;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:24px;font-weight:800;line-height:1.1}
+#prog{margin-inline-start:auto;color:var(--mute);font-size:14px;display:flex;align-items:center;gap:10px}
+#bar{width:140px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+#bar i{display:block;height:100%;background:var(--rose);width:0}
+#search{font:inherit;font-size:16px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:220px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0;height:calc(100% - 66px)}
+#stage{padding:24px;overflow:auto}
+#player{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+#player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#player .wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);padding:24px}
+#meta{margin-top:18px}
+#chapname{color:var(--dusk);font-size:14px}
+#title{margin:4px 0 8px;font-size:clamp(24px,3vw,38px);line-height:1.1;font-weight:800}
+#note{color:var(--rose);margin:0 0 8px}
+#row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.btn:hover{border-color:var(--dusk)}
+button:focus-visible,.btn:focus-visible,#list a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+#done.on{background:var(--rose);color:#1a0f1f;border-color:var(--rose);font-weight:600}
+aside{border-inline-start:1px solid var(--line);overflow:auto;background:var(--panel)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;gap:8px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary small{margin-inline-start:auto;color:var(--mute);font-weight:400;white-space:nowrap}
+#list a{display:flex;gap:10px;align-items:baseline;padding:9px 18px 9px 14px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35}
+#list a:hover{background:#2e1d35}
+#list a.cur{background:#3a2240;box-shadow:inset -3px 0 0 var(--rose)}
+#list a .n{color:var(--mute);width:22px;flex:none;text-align:center}
+#list a.seen .n{color:var(--rose)}
+#list a .t{flex:1}
+#list a .l{color:var(--mute);font-size:13px;flex:none}
+#list a.off{opacity:.45}
+@media(max-width:900px){main{grid-template-columns:1fr;height:auto}aside{border:0;border-top:1px solid var(--line)}#stage{padding:14px}header{padding:12px 14px}#search{width:100%}#prog{margin:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>הקורס של דניאל</h1>
+  <input id="search" type="search" placeholder="חיפוש שיעור" aria-label="חיפוש שיעור">
+  <div id="prog"><span id="progtxt"></span><div id="bar"><i></i></div></div>
+</header>
+<main>
+  <section id="stage">
+    <div id="player"></div>
+    <div id="meta">
+      <div id="chapname"></div>
+      <h2 id="title"></h2>
+      <p id="note" hidden></p>
+      <div id="row">
+        <button id="prev">→ הקודם</button>
+        <button id="done">סמן כנצפה</button>
+        <button id="next">הבא ←</button>
+        <a id="orig" class="btn" target="_blank" rel="noopener">השיעור באתר של דניאל</a>
+      </div>
+    </div>
+  </section>
+  <aside><nav id="list"></nav></aside>
+</main>
+<script>
+{
+const C = [{"ch": 5, "name": "קורס שיווק ופסיכולוגיה צרכנית", "lessons": [{"id": "ch05-l05", "n": 5, "title": "פיצ׳רים לעומת Benefits (קריטי)", "len": "07:34", "drive": "1zXo2fQx43p_TURMCBgwUxLuf8m2EmS7h", "url": "https://my.schooler.biz/s/83405/eComAcademy/Na-hjTE", "note": ""}, {"id": "ch05-l13", "n": 13, "title": "מה זה ערך + איך להעלות את הערך של המוצר שלך", "len": "24:16", "drive": "1b4G3lnu04QtrdevDn48MPmWsY_eFtz2_", "url": "https://my.schooler.biz/s/83405/eComAcademy/uwsHWgE", "note": ""}]}, {"ch": 8, "name": "אתר - Website | כל מה שצריך לדעת", "lessons": [{"id": "ch08-l05", "n": 5, "title": "איך נראות חנויות איקומרס (ודרופשיפינג) שעושות מיליונים בשנה", "len": "17:34", "drive": "1Gfqjptn8I4TEHmOoIgcKx0BPYJLG7MHA", "url": "https://my.schooler.biz/s/83405/eComAcademy/8CC7470", "note": ""}]}, {"ch": 11, "name": "קופירייטינג | מבוא", "lessons": [{"id": "ch11-l01", "n": 1, "title": "מבוא לקופירייטינג / חלק 1", "len": "04:58", "drive": "12tsJb5pAJvHlaD86_MZVaOuDQRvJE17_", "url": "https://my.schooler.biz/s/83405/eComAcademy/FUIv_yo", "note": ""}, {"id": "ch11-l02", "n": 2, "title": "מבוא לקופירייטינג / חלק 2", "len": "09:04", "drive": "1gAc7SfQI3R8YfbQqJDXxj8nH7GLu4RYV", "url": "https://my.schooler.biz/s/83405/eComAcademy/wWN-P5A", "note": ""}, {"id": "ch11-l03", "n": 3, "title": "הסוד מאחורי קופירייטינג רווחי", "len": "04:25", "drive": "18Asd0Q6NgPBFY4mXA3YHH72Gt89FPG14", "url": "https://my.schooler.biz/s/83405/eComAcademy/do08b9c", "note": ""}, {"id": "ch11-l04", "n": 4, "title": "למה קופירייטינג עובד?", "len": "08:22", "drive": "1PA237iP9rPtvfXFCuvd7q6LPAFBEGaW5", "url": "https://my.schooler.biz/s/83405/eComAcademy/8jykf-g", "note": ""}]}, {"ch": 12, "name": "קופירייטינג | חלק תיאורטי", "lessons": [{"id": "ch12-l01", "n": 1, "title": "המדריך לקופירייטר המתחיל", "len": "04:53", "drive": "158Zkgt-xmAdIggN3-ZZF5-BLrAPCyJdw", "url": "https://my.schooler.biz/s/83405/eComAcademy/ZyA8buo", "note": ""}, {"id": "ch12-l02", "n": 2, "title": "המטרה שלנו כקופירייטרים", "len": "05:10", "drive": "13Go6BXJq4sqaEM2bzprdpLL5Gkw72sZm", "url": "https://my.schooler.biz/s/83405/eComAcademy/xRjQDNg", "note": ""}, {"id": "ch12-l03", "n": 3, "title": "4 השלבים שמרכיבים כל קופי רווחי", "len": "09:25", "drive": "1YBg-TDIof-_fnHEsOJYCEth5WhWbSjjR", "url": "https://my.schooler.biz/s/83405/eComAcademy/e7E6kBE", "note": ""}, {"id": "ch12-l04", "n": 4, "title": "חקר לקוח / חלק 1", "len": "04:35", "drive": "1NYaLdj6fsiKs0YvYN1AsHQci_2gAzbHL", "url": "https://my.schooler.biz/s/83405/eComAcademy/Bq6TDPs", "note": ""}, {"id": "ch12-l05", "n": 5, "title": "חקר לקוח ומדריך לבניית אוואטר / חלק 2", "len": "17:17", "drive": "1O7WMeBNr8WVyBNgW29JOr7woEm-0OtC4", "url": "https://my.schooler.biz/s/83405/eComAcademy/d_Ydkvc", "note": ""}, {"id": "ch12-l06", "n": 6, "title": "תפיסת תשומת לב: מבוא לכותרות + אסטרטגיה 1# לבניית כותרת ממירה", "len": "05:47", "drive": "1wv303k_cpkoZbxYRDlax9-7I0VcFgTuK", "url": "https://my.schooler.biz/s/83405/eComAcademy/UchPZpc", "note": ""}, {"id": "ch12-l07", "n": 7, "title": "אסטרטגיה 2# לבניית כותרת ממירה", "len": "03:04", "drive": "1VEr4YRm7DEDRhR6uJQ9LP0FWf8teDZzF", "url": "https://my.schooler.biz/s/83405/eComAcademy/3kOsnUA", "note": ""}, {"id": "ch12-l08", "n": 8, "title": "אסטרטגיה 3# לבניית כותרת ממירה", "len": "01:34", "drive": "1ui85PlMVyIS4gEazWVarXJnfe8hQtjJR", "url": "https://my.schooler.biz/s/83405/eComAcademy/76_AoK8", "note": ""}, {"id": "ch12-l09", "n": 9, "title": "אסטרטגיה 4# לבניית כותרת ממירה", "len": "01:31", "drive": "113ktoZnBg37UIFFOxU1LLTbR2eYsUphh", "url": "https://my.schooler.biz/s/83405/eComAcademy/GNyLKfI", "note": ""}, {"id": "ch12-l10", "n": 10, "title": "אסטרטגיה 5# לבניית כותרת ממירה", "len": "02:05", "drive": "1OltAVpMfJrD5bG18DSvQt3t2Hyl7LvkP", "url": "https://my.schooler.biz/s/83405/eComAcademy/ruT2ujc", "note": ""}, {"id": "ch12-l11", "n": 11, "title": "אסטרטגיה 6# לבניית כותרת ממירה", "len": "01:19", "drive": "1x5hMvkbCjORxP1HhwY3o8UTy8O-TrC7l", "url": "https://my.schooler.biz/s/83405/eComAcademy/0PBGtng", "note": ""}, {"id": "ch12-l12", "n": 12, "title": "סיכום חלק סוגי כותרות", "len": "01:46", "drive": "10v_3cMucsHui6_sufjO_3s5e1FEIcvFK", "url": "https://my.schooler.biz/s/83405/eComAcademy/sxI0GpE", "note": ""}, {"id": "ch12-l13", "n": 13, "title": "התאמת הכותרת לשלב המודעות של הלקוח", "len": "08:39", "drive": "18OgBS0_2s2KLDk1XHnQ3NSg34ryXBPVy", "url": "https://my.schooler.biz/s/83405/eComAcademy/bG0LaZY", "note": ""}, {"id": "ch12-l15", "n": 15, "title": "השלב השני (מתוך 4) בקופירייטינג", "len": "00:26", "drive": "1nV0g0mJgmDupzgyri1L670yx7LMgalWq", "url": "https://my.schooler.biz/s/83405/eComAcademy/c4mhgyY", "note": ""}, {"id": "ch12-l16", "n": 16, "title": "7 החוקים לכתיבה מעניינת", "len": "33:19", "drive": "1fuRX2g1BhQW3Pbvs9GXVvmR6a23wCGKT", "url": "https://my.schooler.biz/s/83405/eComAcademy/bdphGyE", "note": ""}, {"id": "ch12-l17", "n": 17, "title": "מדריך להוק - Hook בקופירייטינג / חלק 1", "len": "12:06", "drive": "1AcleYQDSBwMEBggHrlc93hdbtLYxyrNz", "url": "https://my.schooler.biz/s/83405/eComAcademy/cIzcgMQ", "note": ""}, {"id": "ch12-l18", "n": 18, "title": "מדריך להוק - Hook בקופירייטינג / חלק 2", "len": "02:16", "drive": "1NkXixvzr3yU60SBCOL6RVEbD-zR4_E9o", "url": "https://my.schooler.biz/s/83405/eComAcademy/3k_uJns", "note": ""}, {"id": "ch12-l20", "n": 20, "title": "איך לשכנע את הקורא לקנות מכם", "len": "09:12", "drive": "1bpwK8mIXfBhRWGHNTrqIodoB8ctj_nPz", "url": "https://my.schooler.biz/s/83405/eComAcademy/0FBmvlo", "note": ""}, {"id": "ch12-l21", "n": 21, "title": "מבוא להתנגדויות: איך לטפל בהן ולא לאבד את הלקוח + מדריך טיפול בהתנגדות ״יקר לי״", "len": "05:15", "drive": "1M1SiCpHIQzIKm2J6zdaioabGHciEE_0O", "url": "https://my.schooler.biz/s/83405/eComAcademy/F2C31PE", "note": ""}, {"id": "ch12-l22", "n": 22, "title": "טיפול התנגדות 2# - ״אני לא בטוח שזה באמת יעבוד״", "len": "04:45", "drive": "19CD-0eXOlbvuN2Cjm-drQA8_PYIjWqiA", "url": "https://my.schooler.biz/s/83405/eComAcademy/LWqEQLk", "note": ""}, {"id": "ch12-l23", "n": 23, "title": "טיפול התנגדות 3# - ״התנגדות תזמון״ / \"דחיינות״", "len": "04:12", "drive": "1mnmP7zaDksp5LAqceLDYsI_CkHM6HGNr", "url": "https://my.schooler.biz/s/83405/eComAcademy/yH3hWSY", "note": ""}, {"id": "ch12-l24", "n": 24, "title": "השלב הרביעי (והאחרון) בקופירייטינג - CTA", "len": "02:51", "drive": "1ME7udZnpu-uKiSDfCXi2hHs2Dbe_OO_8", "url": "https://my.schooler.biz/s/83405/eComAcademy/uO9M3Ww", "note": ""}]}, {"ch": 13, "name": "קופירייטינג | חלק פרקטי", "lessons": [{"id": "ch13-l01", "n": 1, "title": "מבוא לחלק הפרקטי", "len": "02:38", "drive": "1f33oBWYopYzXz3IhyCKGRRr_rpCseHv4", "url": "https://my.schooler.biz/s/83405/eComAcademy/l8T6Gz4", "note": ""}, {"id": "ch13-l02", "n": 2, "title": "4 צעדים פשוטים לכתיבת קופי משכנע / צעד 1", "len": "04:07", "drive": "14ipXHF8RnYyPWYRG8JIIRDjaeaUPODZN", "url": "https://my.schooler.biz/s/83405/eComAcademy/dbiHcXM", "note": ""}, {"id": "ch13-l03", "n": 3, "title": "4 צעדים פשוטים לכתיבת קופי משכנע / צעד 2", "len": "02:02", "drive": "1VOVsaYchwOP38Ghh3DszcSjC_ezyBQP_", "url": "https://my.schooler.biz/s/83405/eComAcademy/5HQ446w", "note": ""}, {"id": "ch13-l04", "n": 4, "title": "4 צעדים פשוטים לכתיבת קופי משכנע / צעד 3+4 / + סיכום", "len": "04:17", "drive": "1P0udvPcPfWi73fbuNF8iko3YE2i-NkF0", "url": "https://my.schooler.biz/s/83405/eComAcademy/ThXmIVw", "note": ""}, {"id": "ch13-l05", "n": 5, "title": "תבניות קופירייטינג / חלק 1", "len": "06:03", "drive": "1Yk3CQQ29D-Lpj5IOHrv13Sh-KOzwdAWQ", "url": "https://my.schooler.biz/s/83405/eComAcademy/KFpHZdI", "note": ""}, {"id": "ch13-l06", "n": 6, "title": "תבניות קופירייטינג / חלק 2", "len": "15:03", "drive": "1-dU57TFv162jBkPjFdqiFPF4EpgzDRoN", "url": "https://my.schooler.biz/s/83405/eComAcademy/Bp36LWg", "note": ""}, {"id": "ch13-l07", "n": 7, "title": "סיכום ביניים", "len": "02:25", "drive": "1ezo4P16JWWqv56ZqEp0jE5PCSmQ4v2kf", "url": "https://my.schooler.biz/s/83405/eComAcademy/A2EylHc", "note": ""}, {"id": "ch13-l08", "n": 8, "title": "ניתוח קופי של מותגים מצליחים בלייב / חלק 1", "len": "12:49", "drive": "1YRkaBSV7czzn1M-hk04jNnSQIXmsTZDW", "url": "https://my.schooler.biz/s/83405/eComAcademy/Nicam1g", "note": ""}, {"id": "ch13-l09", "n": 9, "title": "ניתוח קופי של מותגים מצליחים בלייב / חלק 2", "len": "03:37", "drive": "1F-8vyJZo_cA1uCN5mqlyjCuZAHdAv57X", "url": "https://my.schooler.biz/s/83405/eComAcademy/m1L7KuM", "note": ""}, {"id": "ch13-l10", "n": 10, "title": "ניתוח קופי של מותגים מצליחים בלייב / חלק 3", "len": "12:38", "drive": "11B9iXgE6ZNwDt28c2NM5ns59Qqu_mEBQ", "url": "https://my.schooler.biz/s/83405/eComAcademy/MnlVtcI", "note": ""}, {"id": "ch13-l11", "n": 11, "title": "ניתוח קופי של מותגים מצליחים בלייב / חלק 4", "len": "09:37", "drive": "13nNbAPrU4eH_hQYQLDCWSHhWRqEfkJCr", "url": "https://my.schooler.biz/s/83405/eComAcademy/6zx7Ixs", "note": ""}]}, {"ch": 14, "name": "יצירת מודעות - Creatives | כל מה שצריך לדעת", "lessons": [{"id": "ch14-l01", "n": 1, "title": "מבוא לקריאטיב", "len": "04:30", "drive": "1f_96E--EWoW6sE5D__wuhIbgvOLSPwPB", "url": "https://my.schooler.biz/s/83405/eComAcademy/NhDSvFI", "note": ""}, {"id": "ch14-l02", "n": 2, "title": "הסיבות ששווה לכם *מאוד* ללמוד את הכישור הזה", "len": "07:23", "drive": "1ggXw3vY9RxUSheHNE5xhd4-Czef2gFdA", "url": "https://my.schooler.biz/s/83405/eComAcademy/EFFwe58", "note": ""}, {"id": "ch14-l03", "n": 3, "title": "ההבדל בין יצירת תוכן ויראלי ליצירת מודעות", "len": "03:42", "drive": "1L5_Oubd3sW1fZFhiaYyjFYMDRogyANzW", "url": "https://my.schooler.biz/s/83405/eComAcademy/HBrFDEo", "note": ""}, {"id": "ch14-l04", "n": 4, "title": "הסיבה שהיכולת הזו שווה כל כך הרבה כסף", "len": "05:09", "drive": "1sv4faKOuXcItXInWpIIOR4-Ucyx4I-55", "url": "https://my.schooler.biz/s/83405/eComAcademy/oFwUtZ0", "note": ""}, {"id": "ch14-l05", "n": 5, "title": "שני המרכיבים למודעה המושלמת (מאקרו)", "len": "01:35", "drive": "1xWjNWArIklcSCJ7k1vl4Dse5zRYH6QZ7", "url": "https://my.schooler.biz/s/83405/eComAcademy/8ZE6nQ4", "note": ""}, {"id": "ch14-l06", "n": 6, "title": "למה אנשים עוזבים את המודעות שלכם באמצע (ואיך להימנע מזה)", "len": "04:19", "drive": "1BkyjPGKdz-v-gqmcp0SILDjM7jXnFDup", "url": "https://my.schooler.biz/s/83405/eComAcademy/PohzAwI", "note": ""}, {"id": "ch14-l07", "n": 7, "title": "3 הדברים שהופכים סרטון - לסרטון טוב וויראלי (הסוד לויראליות)", "len": "08:36", "drive": "1eLin9kTkQiFwUz7rfgX-yvwzuwlxrBoB", "url": "https://my.schooler.biz/s/83405/eComAcademy/8Y-bSH4", "note": ""}, {"id": "ch14-l08", "n": 8, "title": "איך לגרום לאנשים להמשיך לצפות במשך כל הסרטון (Retention)", "len": "05:47", "drive": "1L0Q5jl9Hi3TvoIa75fG9xoA_xFIUUSLq", "url": "https://my.schooler.biz/s/83405/eComAcademy/gOr6QFs", "note": ""}, {"id": "ch14-l09", "n": 9, "title": "הוק בתחום הקריאטיב - מה זה הוק, ולמה זה כל כך חשוב", "len": "03:07", "drive": "1mt5TjR7UFeWoHUrVwlaGotQJ14hcD8mk", "url": "https://my.schooler.biz/s/83405/eComAcademy/AXeWy78", "note": ""}, {"id": "ch14-l10", "n": 10, "title": "מעבר וניתוח בלייב של ההוקים המצליחים ביותר בהיסטוריה (ולמה הם הצליחו)", "len": "24:28", "drive": "18GfX3l5Xm_G_Oyw0-i4QjS3rS5YXzGN9", "url": "https://my.schooler.biz/s/83405/eComAcademy/UbDuZpQ", "note": ""}, {"id": "ch14-l11", "n": 11, "title": "ההבדל בין הוק טוב לתכנים אורגניים - לעומת הוק טוב במודעות", "len": "07:41", "drive": "1VEtfp5F2kn2GngZ4bpQOuEk73HQFBVfK", "url": "https://my.schooler.biz/s/83405/eComAcademy/t15qs-s", "note": ""}, {"id": "ch14-l12", "n": 12, "title": "המדריך לתפיסת תשומת לב במודעות / חלק 1", "len": "09:31", "drive": "1lj_dUlOQq-AJvOiydFxV-ZRho8kWAVM0", "url": "https://my.schooler.biz/s/83405/eComAcademy/NAqS22M", "note": ""}, {"id": "ch14-l13", "n": 13, "title": "המדריך לתפיסת תשומת לב במודעות / חלק 2", "len": "02:32", "drive": "1uqOV06A2ObNqCQM3WY_4NvzOPuQLLywd", "url": "https://my.schooler.biz/s/83405/eComAcademy/50vZvKM", "note": ""}, {"id": "ch14-l14", "n": 14, "title": "המדריך לתפיסת תשומת לב במודעות / חלק 3", "len": "04:10", "drive": "1Mnv4uP0FTUsYqzmZDD5A5_UZhQZIljM4", "url": "https://my.schooler.biz/s/83405/eComAcademy/G2rcJAM", "note": ""}, {"id": "ch14-l15", "n": 15, "title": "המדריך לתפיסת תשומת לב במודעות / חלק 4", "len": "04:14", "drive": "1tZGfHZ2eAXvb0wvruDem7LjT-SB4l9RI", "url": "https://my.schooler.biz/s/83405/eComAcademy/flpar7A", "note": ""}, {"id": "ch14-l16", "n": 16, "title": "סיכום ביניים", "len": "01:01", "drive": "1oGMorwc52QCcLHerx-khFDKBDrWGg_10", "url": "https://my.schooler.biz/s/83405/eComAcademy/BgkHJX0", "note": ""}, {"id": "ch14-l17", "n": 17, "title": "החלק השני בהוק מוצלח (לופ) / חלק 1", "len": "02:21", "drive": "1KgWII8EoxgSEiItuz8IfCGFGdJDgl6Li", "url": "https://my.schooler.biz/s/83405/eComAcademy/8WFRYqk", "note": ""}, {"id": "ch14-l18", "n": 18, "title": "החלק השני בהוק מוצלח / חלק 2", "len": "01:23", "drive": "1x8qx-40Qwgg3WsJcRE66OKkz8U6-gcV2", "url": "https://my.schooler.biz/s/83405/eComAcademy/BSXzSZQ", "note": ""}, {"id": "ch14-l19", "n": 19, "title": "החלק השני בהוק מוצלח / חלק 3", "len": "00:55", "drive": "1_vueFUDaLqUWBeagpPN_gmXKOufEbgg2", "url": "https://my.schooler.biz/s/83405/eComAcademy/1Leyja4", "note": ""}, {"id": "ch14-l20", "n": 20, "title": "מעבר וניתוח בלייב: הוקים של מודעות איקומרס מצליחות ולמה הם עבדו", "len": "21:41", "drive": "1QwdVdvVvz1zN2aIwcijTNk_7I-gzOFPu", "url": "https://my.schooler.biz/s/83405/eComAcademy/DZXOzY0", "note": ""}, {"id": "ch14-l21", "n": 21, "title": "מדריך לשימור תשומת הלב של הצופה במודעה", "len": "05:47", "drive": "1Pnlpb76l03B3Q4c-2RnoJfsAS8Zo46Q_", "url": "https://my.schooler.biz/s/83405/eComAcademy/NWCvzrI", "note": ""}, {"id": "ch14-l22", "n": 22, "title": "ככה אני יוצר מודעה מ0 בלייב / חלק 1 / חקר שוק + חקר לקוח + מסמך אוואטר", "len": "51:32", "drive": "14AR0eUu5ndcSIF0FR7UUqvTmGXj9dnSx", "url": "https://my.schooler.biz/s/83405/eComAcademy/nA6mmUk", "note": ""}, {"id": "ch14-l23", "n": 23, "title": "יצירת מודעה מ0 בלייב / חלק 2 / כתיבת התסריט", "len": "29:42", "drive": "1ZLXT4CbKbviKNHK_eDpYC-Bcj5bwzd5E", "url": "https://my.schooler.biz/s/83405/eComAcademy/C9X_tGk", "note": "ההקלטה נקטעת בערך דקה וחצי לפני הסוף."}, {"id": "ch14-l26", "n": 26, "title": "יצירת מודעה מ0 בלייב / חלק 3 / מציאת חומרים מהאינטרנט", "len": "25:23", "drive": "1BBYdHd61EBbNncZtJRTjYME_lwKI5Kfp", "url": "https://my.schooler.biz/s/83405/eComAcademy/cM-5QIA", "note": ""}, {"id": "ch14-l28", "n": 28, "title": "מעבר וניתוח של מודעות איקומרס מצליחות בלייב / חלק 1", "len": "33:47", "drive": "1LBvmxq6__iCNAW1ZHJ6v-tLpLR2O1qyp", "url": "https://my.schooler.biz/s/83405/eComAcademy/vOBBd0M", "note": ""}, {"id": "ch14-l29", "n": 29, "title": "מעבר וניתוח של מודעות איקומרס מצליחות בלייב / חלק 2", "len": "1:00:02", "drive": "11WVUF0JLghk5Sv4e_DjaYNvAW5LExtbZ", "url": "https://my.schooler.biz/s/83405/eComAcademy/nzgAE2Q", "note": ""}, {"id": "ch14-l30", "n": 30, "title": "חקר שוק, חקר לקוח, מציאת זוויות שיווקיות וכתיבת תסריטים בלייב", "len": "51:10", "drive": "1CE1gh_dQdaZiCUYRm2e7n8o-xK_3tpUi", "url": "https://my.schooler.biz/s/83405/eComAcademy/ZOJ6B9Q", "note": ""}, {"id": "ch14-l48", "n": 48, "title": "כמות לעומת איכות כשמדובר בקריאטיבים", "len": "06:33", "drive": "1y0jgW9QRLkcJCvZHPxz9mhSlpWX9u2OT", "url": "https://my.schooler.biz/s/83405/eComAcademy/4URwFRM", "note": ""}]}, {"ch": 16, "name": "רכישת לקוח - Customer Acquisition | כל מה שצריך לדעת", "lessons": [{"id": "ch16-l06", "n": 6, "title": "מדריך למתחילים / קידום ממומן במטא חלק 3 (בניית קמפיין בלייב)", "len": "22:01", "drive": "1gzYLDttrfTXvw_9LWNbb-BabhjzNtv6n", "url": "https://my.schooler.biz/s/83405/eComAcademy/43Fkx1I", "note": ""}, {"id": "ch16-l07", "n": 7, "title": "מדריך למתחילים / קידום ממומן במטא חלק 4 (בניית קמפיין בלייב)", "len": "22:11", "drive": "10Iin870SEiItSejPcDQuFF5OHoI8l4Fg", "url": "https://my.schooler.biz/s/83405/eComAcademy/4KA9Dho", "note": ""}, {"id": "ch16-l10", "n": 10, "title": "עשה ואל תעשה - היזהרו מהטעויות האלו כשאתם מפרסמים במטא", "len": "22:14", "drive": "16ThqqpbHsR7sfQcENSssyW8If-S6ESzT", "url": "https://my.schooler.biz/s/83405/eComAcademy/5s_BPIg", "note": ""}, {"id": "ch16-l13", "n": 13, "title": "מדריך אסטרטגיית טסטינג כוללת במטא אדס", "len": "38:01", "drive": "1s95lCK-UetKQ0Q6sfTUHFUdkEWLI3doM", "url": "https://my.schooler.biz/s/83405/eComAcademy/vVmZYC8", "note": ""}, {"id": "ch16-l14", "n": 14, "title": "Playbook - איך מגיעים ל₪300,000+ בחודש בחנות שלכם", "len": "21:44", "drive": "1ILG-4AhKMBTCbSAYZVix2s8Y4KdmSy40", "url": "https://my.schooler.biz/s/83405/eComAcademy/Xj0Xpt8", "note": ""}, {"id": "ch16-l15", "n": 15, "title": "מדריך לחסימת תגובות רעות במודעות שלכם אוטומטית (חשוב!)", "len": "03:17", "drive": "1bb6wDEEW6aiezXO5sye8zfeSdS9a9rp1", "url": "https://my.schooler.biz/s/83405/eComAcademy/jrf1HEU", "note": ""}]}, {"ch": 17, "name": "איך לנתח תוצאות של טסט בחנות? מעבר על תוצאות שלכם והסקת מסקנות:", "lessons": [{"id": "ch17-l01", "n": 1, "title": "טסט נכשל תלמיד 1 / כרית נסט לתינוק - זו הסיבה שנכשל", "len": "23:18", "drive": "1oDjTJy7my0y8MrzEcncrdKZsBwOElK2R", "url": "https://my.schooler.biz/s/83405/eComAcademy/mHQYer8", "note": ""}, {"id": "ch17-l02", "n": 2, "title": "ניתוח חנות עם זואי / מברשת שיניים – רווחיות, קריאטיב ודף מוצר", "len": "38:42", "drive": "1QT5sylVGFFi5BQr2lv6rvq7eYU5BSMhw", "url": "https://my.schooler.biz/s/83405/eComAcademy/rhptzaw", "note": "ההקלטה חלקית: 19 דקות מתוך 38."}, {"id": "ch17-l03", "n": 3, "title": "ניתוח חנות עם גלית / סבון – אבחון המשפך, קריאטיב ותמחור", "len": "38:40", "drive": "1KhKZ387rMYDJzWoVS6u0mNp_6DrlAYyZ", "url": "https://my.schooler.biz/s/83405/eComAcademy/-ehVZbo", "note": ""}, {"id": "ch17-l04", "n": 4, "title": "ניתוח חנות עם יוסף ואברהם / אזעקה אישית – קהל יעד, מסרים והצעה", "len": "25:13", "drive": "1JKVkF_8aQrNl3h4S5kZKnJzFOfdPbHV6", "url": "https://my.schooler.biz/s/83405/eComAcademy/pdhfTgU", "note": ""}, {"id": "ch17-l05", "n": 5, "title": "ניתוח חנות עם סול / תיק נסיעות – דף מוצר, קריאטיב ונפילה בצ׳ק אאוט", "len": "22:54", "drive": "1MvmxVmlbOBb4Yibq--fTBChOs4P5mKz-", "url": "https://my.schooler.biz/s/83405/eComAcademy/mG1tYQ8", "note": ""}, {"id": "ch17-l06", "n": 6, "title": "ניתוח חנות עם רז / מברשת אסלה – קריאטיב, תמונה ראשית ובאנדלים", "len": "24:19", "drive": "1jtfXGzmKdOCiusQE1bm2eNJS0jEC1zVl", "url": "https://my.schooler.biz/s/83405/eComAcademy/IgP5WyI", "note": ""}, {"id": "ch17-l07", "n": 7, "title": "ניתוח חנות עם טל / משקפי אור כחול – קהלי יעד, הוקים ודף מוצר", "len": "22:14", "drive": "", "url": "https://my.schooler.biz/s/83405/eComAcademy/BgMGHDs", "note": ""}, {"id": "ch17-l08", "n": 8, "title": "ניתוח חנות עם אליעד / כרית ישיבה מג'ל – עלות להוספה לעגלה, אווטאר ודף מוצר", "len": "36:25", "drive": "", "url": "https://my.schooler.biz/s/83405/eComAcademy/AThGlJI", "note": ""}]}];
+const all = C.flatMap(c => c.lessons.map(l => ({...l, ch: c.ch, chname: c.name})));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+let seen = {};
+try { seen = JSON.parse(localStorage.getItem('daniel-seen') || '{}') } catch (e) {}
+const save = () => { try { localStorage.setItem('daniel-seen', JSON.stringify(seen)) } catch (e) {} };
+let cur = null;
+
+function drawList(q) {
+  q = (q || '').trim();
+  $('list').innerHTML = C.map(c => {
+    const ls = c.lessons.filter(l => !q || l.title.includes(q));
+    if (!ls.length) return '';
+    const s = c.lessons.filter(l => seen[l.id]).length;
+    const open = q || (cur && cur.ch === c.ch) ? ' open' : '';
+    return `<details${open}><summary>פרק ${c.ch}: ${esc(c.name)}<small>${s}/${c.lessons.length}</small></summary>` +
+      ls.map(l => `<a href="#${l.id}" class="${l.drive ? '' : 'off'}${seen[l.id] ? ' seen' : ''}${cur && cur.id === l.id ? ' cur' : ''}">` +
+        `<span class="n">${seen[l.id] ? '✓' : l.n}</span><span class="t">${esc(l.title)}</span><span class="l">${esc(l.len)}</span></a>`).join('') +
+      '</details>';
+  }).join('');
+  const n = all.filter(l => seen[l.id]).length;
+  $('progtxt').textContent = `צפית ב-${n} מתוך ${all.length}`;
+  document.querySelector('#bar i').style.width = (100 * n / all.length) + '%';
+}
+
+function show(id) {
+  cur = all.find(l => l.id === id) || all[0];
+  const p = $('player');
+  p.innerHTML = cur.drive
+    ? `<iframe src="https://drive.google.com/file/d/${encodeURIComponent(cur.drive)}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+    : '<div class="wait">הסרטון של השיעור הזה עוד עולה ל-Drive. נסה שוב מאוחר יותר.</div>';
+  $('chapname').textContent = `פרק ${cur.ch}: ${cur.chname} · שיעור ${cur.n} · ${cur.len}`;
+  $('title').textContent = cur.title;
+  $('note').hidden = !cur.note; $('note').textContent = cur.note;
+  $('orig').href = cur.url;
+  $('done').classList.toggle('on', !!seen[cur.id]);
+  $('done').textContent = seen[cur.id] ? '✓ נצפה' : 'סמן כנצפה';
+  const i = all.indexOf(cur);
+  $('prev').disabled = i === 0; $('next').disabled = i === all.length - 1;
+  try { localStorage.setItem('daniel-last', cur.id) } catch (e) {}
+  drawList($('search').value);
+  document.querySelector('#list a.cur')?.scrollIntoView({block: 'nearest'});
+  document.title = cur.title + ' · הקורס של דניאל';
+}
+
+const go = d => { const i = all.indexOf(cur) + d; if (all[i]) location.hash = all[i].id; };
+$('prev').onclick = () => go(-1);
+$('next').onclick = () => go(1);
+$('done').onclick = () => { seen[cur.id] ? delete seen[cur.id] : seen[cur.id] = 1; save(); show(cur.id); };
+$('search').oninput = e => drawList(e.target.value);
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+let last = null; try { last = localStorage.getItem('daniel-last') } catch (e) {}
+show(location.hash.slice(1) || last || all[0].id);
+}
+</script>
+</body>
+</html>
